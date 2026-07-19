@@ -5,6 +5,9 @@ import { AuthProvider } from './contexts/AuthContext';
 import ProtectedRoute from './components/layout/ProtectedRoute';
 import Layout from './components/layout/Layout';
 import { PageLoader } from './components/ui/Loader';
+import InteractiveBackground from './components/ui/InteractiveBackground';
+import CanvasCursor from './components/ui/CanvasCursor';
+import { DynamicLightingProvider } from './contexts/DynamicLightingProvider';
 
 // Lazy loaded pages for code splitting
 const LoginPage = lazy(() => import('./pages/LoginPage'));
@@ -33,7 +36,10 @@ const App = () => {
             }
           }}
         />
-        <Suspense fallback={<PageLoader />}>
+        <DynamicLightingProvider>
+          <InteractiveBackground />
+          <CanvasCursor />
+          <Suspense fallback={<PageLoader />}>
           <Routes>
             {/* Public routes */}
             <Route path="/login" element={<LoginPage />} />
@@ -96,6 +102,7 @@ const App = () => {
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
+        </DynamicLightingProvider>
       </AuthProvider>
     </BrowserRouter>
   );

@@ -24,7 +24,7 @@ const FollowUpCard = ({ lead, onRefresh }) => {
   };
 
   return (
-    <div className={`card p-4 border-l-4 ${overdue ? 'border-l-red-400' : 'border-l-brand-400'}`}>
+    <div className={`card spotlight-surface spotlight-border p-4 border-l-4 ${overdue ? 'border-l-red-400' : 'border-l-brand-400'}`}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
           <h4 className="font-semibold text-gray-900 dark:text-slate-100 truncate">{lead.companyName}</h4>

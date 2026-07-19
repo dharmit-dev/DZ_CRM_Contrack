@@ -14,7 +14,7 @@ const StatCard = ({ label, value, icon, color, to }) => {
   const iconBg = colorMap[color] || colorMap.gray;
 
   const content = (
-    <div className="card p-4 flex items-center gap-4 hover:shadow-card-hover transition-shadow duration-200">
+    <div className="card spotlight-surface spotlight-border p-4 flex items-center gap-4 hover:shadow-card-hover transition-shadow duration-200">
       <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-2xl ${iconBg} shrink-0`}>
         {icon}
       </div>

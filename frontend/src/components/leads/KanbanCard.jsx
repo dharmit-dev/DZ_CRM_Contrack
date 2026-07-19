@@ -21,7 +21,7 @@ const KanbanCard = ({ lead }) => {
   });
 
   const style = {
-    transform: CSS.Transform.toString(transform),
+    '--drag-transform': CSS.Transform.toString(transform) || 'translate3d(0, 0, 0)',
     transition,
   };
 
@@ -41,7 +41,9 @@ const KanbanCard = ({ lead }) => {
       style={style}
       {...attributes}
       {...listeners}
-      className="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-600 rounded-lg p-3 shadow-sm hover:shadow-md dark:shadow-slate-900/50 dark:hover:shadow-slate-900 transition-shadow cursor-grab active:cursor-grabbing mb-3"
+      className={`card spotlight-surface spotlight-border p-4 cursor-grab active:cursor-grabbing hover:shadow-card-hover transition-shadow duration-200 mb-3 ${
+        isDragging ? 'opacity-50 scale-105' : ''
+      }`}
     >
       <div className="flex justify-between items-start mb-2 gap-2">
         <h4 className="font-semibold text-gray-900 dark:text-slate-100 text-sm truncate">
